@@ -1,0 +1,33 @@
+<%- include('../system/header') %>
+<div class="col-lg-6 offset-lg-3 col-xl-4 offset-xl-4">
+<h1>Feladatok</h1>
+
+<h3>Feladat módosítása</h3>
+<%- include('../system/message') %>
+
+<a href="/tasks" class="btn btn-secondary me-1 mb-3">Vissza...</a>
+
+
+<form action="/tasks/new" method="post">
+
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="title" name="title" value="<%= session.body ? session.body.title : task.title %>">
+                <label for="title">Feladat megnevezése <em>*</em></label>
+            </div>
+            <div class="form-floating mb-3">
+                <textarea class="form-control" id="desc" name="desc" >value="<%= session.body ? session.body.desc : task.desc %></textarea>
+                <label for="desc">Rövid leírás</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="date" class="form-control" id="start" name="start" value="<%= session.body ? session.body.start : task.start %>">
+                <label for="start">Feladat kezdete <em>*</em></label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="date" class="form-control" id="end" name="end" value="<%= session.body ? session.body.end : task.end %>">
+                <label for="end">Feladat vége <em>*</em></label>
+            </div>
+        <input type="submit" value="Módosít" name="add" class="btn btn-success mb-3">
+</form>
+<p>A <em>*</em>-al jelölt mezők kitöltése kötelező!</p>
+</div>
+<%- include('../system/footer') %>

@@ -1,0 +1,85 @@
+<%- include('../system/header') %>
+
+<h1>Feladatok</h1>
+
+<%- include('../system/message') %>
+<a href="/tasks/new" class="btn btn-primary btn-sm me-1">Hozzáad</a>
+<h5>Folyamatban lévő feladatok listája</h5>
+<% if (openTasks.length == 0) {%> 
+<div>Jelenleg nincsenek folyamatban lévő feladatok</div>
+<% } else { %>
+    <table class="table table-hover table-striped mb-3">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Feladat megnevezése</th>
+                <th>Kezdés</th>
+                <th>Befejezés</th>
+                <th class="text-end">Műveletek</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% openTasks.forEach((item, index) => { %>
+    
+                <tr>
+                    <td><%= (index+1) %>.</td>
+                    <td><%= item.title %></td>
+                    <td><%= item.start %></td>
+                    <td><%= item.end %></td>
+                    <td class="text-end">
+                        <a href="/tasks/ready/<%=item.id%>" class="btn btn-secondary btn-sm me-1">Kész</a>
+                        <a href="/tasks/edit/<%=item.id%> " class="btn btn-warning btn-sm me-1">Szerkesztés</a>
+                        <a href="/tasks/delete/<%=item.id%>"class="btn btn-danger btn-sm">Törlés</a>
+                    </td>
+                </tr>
+    
+            <% }) %>
+            
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5">Összesen <span><%= openTasks.length %></span> feladat</td>
+            </tr>
+        </tfoot>
+    </table>
+<% } %>
+
+<h5>Lezárt feladatok listája</h5>
+<% if (closedTasks.length == 0) {%> 
+<div>Jelenleg nincsenek lezárt feladatok.</div>
+<% } else { %>
+    <table class="table table-hover table-striped mb-3">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Feladat megnevezése</th>
+                <th>Kezdés</th>
+                <th>Befejezés</th>
+                <th class="text-end">Műveletek</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% closedTasks.forEach((item, index) => { %>
+    
+                <tr>
+                    <td><%= (index+1) %>.</td>
+                    <td><%= item.title %></td>
+                    <td><%= item.start %></td>
+                    <td><%= item.end %></td>
+                    <td class="text-end">
+                        <a href="/tasks/ready/<%=item.id%>" class="btn btn-secondary btn-sm me-1">Mégsem</a>
+                    </td>
+                </tr>
+    
+            <% }) %>
+            
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5">Összesen <span><%= closedTasks.length %></span> feladat</td>
+            </tr>
+        </tfoot>
+    </table>
+<% } %>
+
+<%- include('../system/footer') %>
