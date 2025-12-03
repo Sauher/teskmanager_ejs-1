@@ -1,12 +1,12 @@
 const express = require('express');
 const router = express.Router();
-const ejs = require('ejs');
+const pug = require('pug');
 const db = require('./db');
 const passwdRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
 
 // GET login FORM
 router.get('/login', (req, res) => {
-    ejs.renderFile('./views/users/login.ejs', { session: req.session }, (err, html) => {
+    pug.renderFile('./views/users/login.pug', { session: req.session }, (err, html) => {
         if (err) {
             console.log(err);
             return
@@ -34,13 +34,13 @@ router.post('/login', (req, res) => {
             console.log(err);
             req.session.error = 'Adatbázis hiba!';
             req.session.severity = 'danger';
-            return res.redirect('/users/login');  
+            return res.redirect('/login');  
         }
 
         if (results.length == 0){
             req.session.error = 'Hibás belépési adatok!';
             req.session.severity = 'danger';
-            return res.redirect('/users/login');  
+            return res.redirect('/login');  
         }
 
         req.session.user = results[0];
@@ -51,7 +51,7 @@ router.post('/login', (req, res) => {
 
 // GET registrartion FORM
 router.get('/registration', (req, res) => {
-    ejs.renderFile('./views/users/registration.ejs', { session: req.session }, (err, html) => {
+    pug.renderFile('./views/users/registration.pug', { session: req.session }, (err, html) => {
         if (err) {
             console.log(err);
             return

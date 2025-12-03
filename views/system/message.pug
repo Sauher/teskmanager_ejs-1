@@ -1,0 +1,4 @@
+if session.error 
+    div.alert.alert-dismissable.fade.show(role="alert" class=`alert-${session.severity}`)
+        | #{session.error}
+        button.btn-close(type="button" data-bs-dismiss="alert" aria-label="Close")

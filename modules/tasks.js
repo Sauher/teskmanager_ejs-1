@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const ejs = require('ejs');
+const pug = require('pug');
 const db = require('./db');
 var moment = require('moment');
 const session = require('express-session');
@@ -28,7 +28,7 @@ router.get('/', loginCheck, (req, res) => {
             }
         });
 
-        ejs.renderFile('./views/tasks/tasks.ejs', { session: req.session, openTasks, closedTasks }, (err, html) => {
+        pug.renderFile('./views/tasks/tasks.pug', { session: req.session, openTasks, closedTasks }, (err, html) => {
             if (err) {
                 console.log(err);
                 return
@@ -64,7 +64,7 @@ router.get('/calendar', loginCheck, (req, res) => {
             });
         });
         
-        ejs.renderFile('./views/tasks/calendar.ejs', { session: req.session, calEvents }, (err, html) => {
+        pug.renderFile('./views/tasks/calendar.pug', { session: req.session, calEvents }, (err, html) => {
             if (err) {
                 console.log(err);
                 return
@@ -82,7 +82,7 @@ router.get('/calendar', loginCheck, (req, res) => {
 });
 //Új task felvétele
 router.get('/new', loginCheck, (req,res)=>{
-    ejs.renderFile('./views/tasks/tasks-new.ejs', { session: req.session}, (err, html) => {
+    pug.renderFile('./views/tasks/tasks-new.pug', { session: req.session}, (err, html) => {
         if (err) {
             console.log(err);
             return
@@ -141,7 +141,7 @@ router.get('/edit/:id', loginCheck, (req,res)=>{
     })
     results[0].start = moment(results[0].start).format('YYYY-MM-DD')
     results[0].end = moment(results[0].end).format('YYYY-MM-DD')
-    ejs.renderFile('./views/tasks/tasks-edit.ejs', { session: req.session,task: results[0]}, (err, html) => {
+    pug.renderFile('./views/tasks/tasks-edit.pug', { session: req.session,task: results[0]}, (err, html) => {
         if (err) {
             console.log(err);
             return 
@@ -202,7 +202,7 @@ router.get('/ready/:id', loginCheck, (req,res)=>{
     })
     results[0].start = moment(results[0].start).format('YYYY-MM-DD')
     results[0].end = moment(results[0].end).format('YYYY-MM-DD')
-    ejs.renderFile('./views/tasks/tasks-ready.ejs', { session: req.session,task: results[0]}, (err, html) => {
+    pug.renderFile('./views/tasks/tasks-ready.pug', { session: req.session,task: results[0]}, (err, html) => {
         if (err) {
             console.log(err);
             return
@@ -240,7 +240,7 @@ router.get('/delete/:id', loginCheck, (req,res)=>{
     })
     results[0].start = moment(results[0].start).format('YYYY-MM-DD')
     results[0].end = moment(results[0].end).format('YYYY-MM-DD')
-    ejs.renderFile('./views/tasks/tasks-new.ejs', { session: req.session}, (err, html) => {
+    pug.renderFile('./views/tasks/tasks-new.pug', { session: req.session}, (err, html) => {
         if (err) {
             console.log(err);
             return
@@ -270,7 +270,7 @@ router.get('/statistics', loginCheck, (req, res) => {
                 return res.redirect('/tasks')
             }
 
-            ejs.renderFile('./views/tasks/statistics.ejs', { session: req.session,data: results[0] }, (err, html) => {
+            pug.renderFile('./views/tasks/statistics.pug', { session: req.session,data: results[0] }, (err, html) => {
                 if (err) {
                     console.log(err);
                     return

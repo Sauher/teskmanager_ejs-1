@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const ejs = require('ejs');
+const pug = require('pug');
 const db = require('./db');
 
 router.get('/', (req, res) => {
-    ejs.renderFile('./views/system/index.ejs', { session: req.session }, (err, html)=>{
+    pug.renderFile('./views/system/index.pug', { session: req.session }, (err, html)=>{
         if (err){
             console.log(err);
             return

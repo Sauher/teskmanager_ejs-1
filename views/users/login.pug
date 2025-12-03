@@ -1,0 +1,13 @@
+include ../system/header.pug
+.col-lg-6.offset-lg-3.col-xl-4.offset-xl-4
+    h1.my-3 Belépés 
+    include ../system/message.pug 
+    form(action="/users/login" method="post")
+        .form-floating.mb-3
+            input.form-control(type="email" id="email" name="email" placeholder="name@example.com" value=session.body ?  session.body.email : '')
+            label(for="email") | E-mail cím
+        .form-floating.mb-3
+            input.form-control(type="password"  id="password" name="password" placeholder="Password" value= session.body ?  session.body.password : '')
+            label(for="password") | Jelszó
+        input.btn.btn-primary.mb-3(type="submit" value="Belépés" name="login")
+include ../system/footer.pug

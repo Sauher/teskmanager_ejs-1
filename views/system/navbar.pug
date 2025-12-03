@@ -1,0 +1,23 @@
+nav.navbar.navbar-expand-lg.bg-body-tertiary
+    .container-fluid
+        a.navbar-brand(href='#') #{session.user ? session.user.name : 'Menü'}
+ 
+    button.navbar-toggler(type="button", data-bs-toggle="collapse", data-bs-target="#navbarNavAltMarkup", aria-controls="navbarNavAltMarkup", aria-expanded="false", aria-label="Toggle navigation")
+        span.navbar-toggler-icon
+ 
+    .collapse.navbar-collapse#navbarNavAltMarkup
+        ul.navbar-nav
+            // Logged out
+            if !session.user
+                li.nav-item 
+                    a.nav-link(href="/") Főoldal
+                li.nav-item 
+                    a.nav-link(href="/users/login") Belépés
+                li.nav-item 
+                    a.nav-link(href="/users/registration") Regisztráció
+            // Logged in
+            if session.user
+                a.nav-link(href="/tasks") Feladatok
+                a.nav-link(href="/tasks/calendar") Naptár
+                a.nav-link(href="/tasks/statistics") Statisztika
+                a.nav-link(href="/users/logout") Kilépés
